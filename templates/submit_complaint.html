@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue | CivicFix AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <section class="features">
+        <h2>Report a Public Issue</h2>
+        <p>Help us make your community better.</p>
+
+        <form class="complaint-form" method="POST" enctype="multipart/form-data">
+
+            <label>Location</label>
+            <input type="text" name="location"
+                   placeholder="Enter your location" required>
+
+            <label>Problem Description</label>
+            <textarea name="description"
+                      placeholder="Describe the issue..."
+                      required></textarea>
+
+            <p>🤖 AI will automatically identify your complaint category.</p>
+
+            <label>Upload Image</label>
+            <input type="file" name="image" accept="image/*">
+
+            <button type="submit" class="main-btn">
+                Submit Complaint
+            </button>
+
+        </form>
+    </section>
+
+</body>
+</html>
