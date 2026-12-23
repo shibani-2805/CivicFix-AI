@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | CivicFix AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .complaint-card {
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .complaint-card img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            border-radius: 10px;
+            margin: 12px 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #e0e7ff;
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            margin-top: 25px;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            padding: 12px 4px;
+            border-bottom: 5px solid #ddd;
+            font-size: 13px;
+        }
+
+        .progress-step.active {
+            border-color: #16a34a;
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .complaint-card h3 {
+            color: #2563eb;
+        }
+
+        @media(max-width: 500px) {
+            .complaint-card {
+                padding: 15px;
+            }
+
+            .progress-step {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="features">
+
+    <h2>My Complaints</h2>
+
+    <p>Track your submitted public complaints.</p>
+
+    <div class="complaint-list">
+
+        {% for complaint in complaints %}
+
+        <div class="complaint-card">
+
+            <h3>Complaint #{{ complaint.id }}</h3>
+
+            <p>
+                <strong>AI Category:</strong>
+                {{ complaint.category }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ complaint.location }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ complaint.description }}
+            </p>
+
+            <p>
+                <strong>Submission Date:</strong>
+                {{ complaint.created_at }}
+            </p>
+
+            {% if complaint.image %}
+
+                <p><strong>Uploaded Image:</strong></p>
+
+                <img
+                    src="{{ url_for('uploaded_file', filename=complaint.image) }}"
+                    alt="Complaint Image"
+                >
+
+            {% else %}
+
+                <p>No image uploaded.</p>
+
+            {% endif %}
+
+            <p>
+                <strong>Current Status:</strong>
+                <span class="status-badge">
+                    {{ complaint.status }}
+                </span>
+            </p>
+
+            <!-- Status Progress -->
+
+            <div class="progress-track">
+
+                <div class="progress-step active">
+                    Submitted
+                </div>
+
+                <div class="progress-step
+                    {% if complaint.status in ['In Progress', 'Resolved'] %}active{% endif %}">
+                    In Progress
+                </div>
+
+                <div class="progress-step
+                    {% if complaint.status == 'Resolved' %}active{% endif %}">
+                    Resolved
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No complaints submitted yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+</html>
