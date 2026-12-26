@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicFix AI | Smarter Cities</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #172033;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px #0000000a;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #172033;
+        }
+
+        .logo span {
+            color: #16a085;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #16a085;
+        }
+
+        .nav-btn, .main-btn {
+            background: #16a085;
+            color: white;
+            padding: 13px 23px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hero {
+            min-height: 570px;
+            padding: 110px 8%;
+            background: linear-gradient(120deg, #e7f8f3, #f3f7ff);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .tagline {
+            color: #16a085;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            color: #16a085;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 590px;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .features h2, .about h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            color: #64748b;
+            margin-bottom: 45px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 13px;
+            text-align: left;
+            box-shadow: 0 5px 25px #00000008;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .feature-card .number {
+            color: #16a085;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .about {
+            padding: 85px 8%;
+            background: #edf8f5;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: 20px auto;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .cta {
+            padding: 75px 8%;
+            text-align: center;
+            background: #172d3b;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .cta p {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        footer {
+            padding: 25px;
+            background: #10212d;
+            color: #cbd5e1;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media(max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 80px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CivicFix <span>AI.</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <a href="#features" class="nav-btn">Explore More</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <p class="tagline">
+                SMARTER CITIES. BETTER COMMUNITIES.
+            </p>
+
+            <h1>
+                Report Problems.<br>
+                <span>Create Change.</span>
+            </h1>
+
+            <p class="description">
+                An AI-powered civic complaint management platform
+                designed to help communities report public issues,
+                identify problems and build cleaner, safer cities.
+            </p>
+
+            <a href="#features" class="main-btn">
+                Discover CivicFix →
+            </a>
+
+        </div>
+    </section>
+
+    <section class="features" id="features">
+
+        <h2>How CivicFix AI Works</h2>
+
+        <p class="section-desc">
+            Simple reporting. Smarter solutions.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="number">01</div>
+                <h3>Report an Issue</h3>
+                <p>
+                    Citizens can report public problems
+                    by providing relevant complaint details.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="number">02</div>
+                <h3>AI Analysis</h3>
+                <p>
+                    AI-powered classification helps
+                    categorize public complaints.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="number">03</div>
+                <h3>Track Progress</h3>
+                <p>
+                    Monitor complaint status and
+                    support better civic management.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about" id="about">
+
+        <h2>About CivicFix AI</h2>
+
+        <p>
+            CivicFix AI is an intelligent public complaint
+            management platform that uses technology
+            to make civic issue reporting easier and more
+            organized. Our goal is to support better
+            communication between citizens and
+            civic authorities.
+        </p>
+
+    </section>
+
+    <section class="cta" id="contact">
+
+        <h2>Let's Build Better Communities</h2>
+
+        <p>
+            Together, we can make our cities cleaner,
+            smarter and more sustainable.
+        </p>
+
+        <a href="mailto:civicfixai@gmail.com" class="main-btn">
+            Contact Us
+        </a>
+
+    </section>
+
+    <footer>
+        <p>© 2026 CivicFix AI. All Rights Reserved.</p>
+        <p>Building Better Communities Through Technology.</p>
+    </footer>
+
+</body>
+</html>
